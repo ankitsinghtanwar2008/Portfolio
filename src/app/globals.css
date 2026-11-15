@@ -1070,180 +1070,274 @@ img {
   color: #777;
 }
 
-/* =========================================
-   06. ABOUT
-========================================= */
+
+
+/* ============================================================
+   ABOUT SECTION
+   Purane saare `.about-*` rules delete karke ye paste kar do
+   (globals.css me ya jahan bhi about ki styling h).
+   ============================================================ */
 
 .about-section {
   position: relative;
-  min-height: 760px;
-  padding: 110px var(--section-padding) 120px;
-}
-
-.light-meta {
-  color: #888;
-  border-color: var(--dark-line);
-}
-
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 11%;
-  max-width: 1200px;
-  margin: 90px auto 0;
-}
-
-.about-image-column {
-  width: 100%;
-  max-width: 490px;
-}
-
-.about-image-frame {
-  position: relative;
+  isolation: isolate;
   overflow: hidden;
-  aspect-ratio: 4 / 5;
-  background: #20211b;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(16px, 4vw, 56px);
 }
 
-.about-image-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: grayscale(100%);
-  transition: transform 1s var(--ease);
-}
+/* ---------- Background image (next/image fill) ---------- */
 
-.about-image-frame:hover img {
-  transform: scale(1.045);
-}
-
-.about-image-frame::after {
+.about-background {
   position: absolute;
   inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(to top, rgba(11, 11, 10, 0.5), transparent 45%),
-    linear-gradient(to right, rgba(11, 11, 10, 0.12), transparent 40%);
-  content: '';
+  z-index: 0;
 }
 
-.about-image-art {
+.about-background-image {
+  object-fit: cover;
+  object-position: center;
+}
+
+.about-background-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.55),
+    rgba(0, 0, 0, 0.8)
+  );
+}
+
+/* ---------- Card ---------- */
+
+.about-card {
   position: relative;
-  height: 100%;
-  overflow: hidden;
-  background: radial-gradient(
-    ellipse at 50% 35%,
-    #666b4c 0,
-    #303327 28%,
-    #151713 70%
-  );
+  z-index: 2;
+  width: 100%;
+  max-width: 1180px;
+  padding: clamp(20px, 3.5vw, 48px);
+  color: #fff;
+  background: rgba(12, 12, 12, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: clamp(16px, 2.2vw, 28px);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
 }
 
-.about-image-art::before {
-  position: absolute;
-  bottom: -35%;
-  left: 14%;
-  width: 72%;
-  height: 90%;
-  border: 1px solid rgba(225, 229, 201, 0.32);
-  border-radius: 50% 50% 0 0;
-  box-shadow:
-    0 0 0 20px rgba(255, 255, 255, 0.025),
-    0 0 0 50px rgba(255, 255, 255, 0.02);
-  content: '';
+/* ---------- Top row ---------- */
+
+.about-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
 }
 
-.art-sun {
-  position: absolute;
-  top: 14%;
-  left: 29%;
-  width: 42%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    #e5e7c6,
-    #9fa77b 40%,
-    rgba(160, 170, 120, 0) 72%
-  );
-  filter: blur(1px);
-}
-
-.art-arch {
-  position: absolute;
-  inset: 25% 20% 0;
-  border: 1px solid rgba(240, 240, 218, 0.28);
-  border-bottom: 0;
-  border-radius: 50% 50% 0 0;
-}
-
-.art-caption {
-  position: absolute;
-  bottom: 12%;
-  left: 9%;
-  font-size: clamp(27px, 4vw, 52px);
+.about-heading {
+  margin: 0;
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
   font-weight: 600;
-  line-height: 0.85;
-  letter-spacing: -0.08em;
+  line-height: 1;
+  letter-spacing: 0.12em;
 }
 
-.art-number {
+.about-card-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px clamp(14px, 2.5vw, 32px);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+}
+
+.about-card-navigation a {
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.about-card-navigation a:hover,
+.about-card-navigation a:focus-visible {
+  color: #fff;
+}
+
+/* ---------- Main content: photo + text ---------- */
+
+.about-card-content {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  margin-top: clamp(24px, 4vw, 48px);
+}
+
+/* Photo: next/image `fill` ke liye parent me position + size zaroori h */
+.about-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: clamp(12px, 1.6vw, 20px);
+  background: rgba(255, 255, 255, 0.06); /* image load hone tak placeholder */
+}
+
+.about-photo-image {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.about-photo-caption {
   position: absolute;
-  top: 8%;
-  right: 8%;
-  color: #d0d2b7;
+  left: clamp(12px, 2vw, 20px);
+  bottom: clamp(12px, 2vw, 20px);
+  padding: 6px 12px;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.55);
+  border-radius: 999px;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 
-.image-caption {
+/* ---------- Text column ---------- */
+
+.about-text {
+  min-width: 0;
+  max-width: 60ch;
+}
+
+.about-eyebrow {
   display: block;
-  margin-top: 13px;
-  color: #777;
+  margin-bottom: clamp(12px, 1.6vw, 20px);
+  font-size: clamp(0.62rem, 0.6rem + 0.3vw, 0.75rem);
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.6);
 }
 
-.about-copy .eyebrow {
-  color: #b0b09f;
+.about-text h3 {
+  margin: 0 0 clamp(16px, 2vw, 28px);
+  font-size: clamp(1.8rem, 1.2rem + 2.6vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1.1;
 }
 
-.about-copy h2 {
-  margin: 22px 0 30px;
-  font-size: clamp(48px, 6vw, 83px);
-  line-height: 0.95;
-  letter-spacing: -0.08em;
+.about-text h3 span {
+  display: block;
+  color: rgba(255, 255, 255, 0.6);
 }
 
-.about-copy .serif-italic {
-  color: var(--acid);
+.about-description {
+  margin: 0 0 1rem;
+  font-size: clamp(0.95rem, 0.9rem + 0.25vw, 1.05rem);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.8);
 }
 
-.about-body {
-  max-width: 460px;
-  color: #aaa9a2;
-  font-size: 14px;
-  line-height: 1.85;
-}
-
-.text-link {
+.about-link {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  margin-top: 22px;
-  padding-bottom: 9px;
-  border-bottom: 1px solid #6e6e62;
-  font: 10px var(--mono);
-  letter-spacing: 0.1em;
+  gap: 8px;
+  margin-top: clamp(8px, 1.5vw, 16px);
+  padding: 12px 22px;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  color: #fff;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  transition: background-color 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease;
 }
 
-.about-stamp {
-  position: absolute;
-  right: 4vw;
-  bottom: 35px;
-  color: #777;
-  font: 9px var(--mono);
-  line-height: 1.5;
-  text-align: center;
+.about-link:hover,
+.about-link:focus-visible {
+  color: #000;
+  background: #fff;
+  border-color: #fff;
 }
 
+.about-card a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ---------- Bottom row ---------- */
+
+.about-card-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: clamp(24px, 4vw, 48px);
+  padding-top: clamp(14px, 2vw, 20px);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.55);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+/* Tablet / phone: single column */
+@media (max-width: 900px) {
+  .about-card-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-photo {
+    width: min(100%, 420px);
+    margin-inline: auto;
+  }
+
+  .about-text {
+    max-width: none;
+  }
+}
+
+/* Small phones */
+@media (max-width: 520px) {
+  .about-section {
+    padding: 12px;
+  }
+
+  .about-card-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .about-card-navigation {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+  }
+
+  .about-photo {
+    aspect-ratio: 1 / 1;
+  }
+
+  .about-link {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .about-card-bottom {
+    flex-direction: column;
+  }
+}
+
+/* Short landscape screens: image-heavy section ko zyada lamba na hone do */
+@media (max-height: 520px) and (orientation: landscape) {
+  .about-section {
+    min-height: auto;
+  }
+}
 
 
 
