@@ -434,6 +434,7 @@ img {
   font-size: 10px;
 }
 
+
 /* =========================================
    04. HERO
 ========================================= */
@@ -531,93 +532,6 @@ img {
 .hero-period,
 .accent-dot {
   color: var(--acid);
-}
-
-/* Orbit */
-
-.hero-orbit {
-  position: absolute;
-  top: 5%;
-  right: 9%;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: clamp(170px, 23vw, 330px);
-  aspect-ratio: 1;
-  border: 1px solid rgba(216, 255, 104, 0.22);
-  border-radius: 50%;
-}
-
-.hero-orbit::before,
-.hero-orbit::after {
-  position: absolute;
-  inset: 12%;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 50%;
-  content: '';
-}
-
-.hero-orbit::after {
-  inset: 26%;
-  border-style: dashed;
-  border-color: rgba(216, 255, 104, 0.3);
-}
-
-.hero-orbit-ring {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-}
-
-.hero-orbit-ring i {
-  position: absolute;
-  top: 50%;
-  left: -3px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--acid);
-}
-
-.hero-orbit-ring i:nth-child(2) {
-  top: 18%;
-  right: 8%;
-  left: auto;
-  width: 4px;
-  height: 4px;
-}
-
-.hero-orbit-ring i:nth-child(3) {
-  top: auto;
-  bottom: 1%;
-  left: 65%;
-  width: 5px;
-  height: 5px;
-}
-
-.hero-orbit-core {
-  display: grid;
-  place-items: center;
-  width: 38%;
-  aspect-ratio: 1;
-  border: 1px solid rgba(216, 255, 104, 0.5);
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #464b31, #171914 65%);
-  box-shadow: 0 0 75px rgba(216, 255, 104, 0.12);
-}
-
-.hero-orbit-core span {
-  font-size: clamp(19px, 3vw, 38px);
-  font-weight: 600;
-  letter-spacing: -0.1em;
-}
-
-.orbit-label {
-  position: absolute;
-  bottom: -27px;
-  color: #777;
-  font: 9px var(--mono);
-  letter-spacing: 0.15em;
 }
 
 
@@ -790,71 +704,91 @@ img {
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
 }
 
-/* Orbit stays above the portrait */
 
-.hero-orbit {
-  z-index: 3;
-}
-
-/* Orbit moved up (desktop/tablet) so it sits over the hair, not the forehead.
-   More up -> increase the number (e.g. -120px). Less up -> -60px. */
-
-@media (min-width: 768px) {
-  .hero .hero-orbit {
-    margin-top: -90px;
-  }
-}
-
-/* If the "IDEAS INTO IMPACT" label ends up on the face, uncomment this: */
-/* .hero .orbit-label { display: none; } */
-
-/* Hero buttons */
+/* =========================================
+   HERO BUTTONS
+========================================= */
 
 .hero-actions {
   display: flex;
-  gap: 16px;
+  gap: 12px;
   flex-wrap: wrap;
   align-items: center;
   margin-top: 28px;
 }
 
-.hero-action-link {
-  display: inline-block;
-  text-decoration: none;
-}
-
-.hero-action-button {
-  display: flex;
+.hero-btn {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  height: 48px;
+  padding: 0 28px;
 
-  width: 100%;
-  height: 100%;
-
-  padding: 14px 26px;
-
+  border: 1px solid transparent;
   border-radius: 999px;
 
-  background: transparent;
-  color: white;
-
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-
+  font-family: var(--font-sans, inherit);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
 
-  transition: color 0.3s ease;
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.2s ease;
 }
 
-.hero-action-button:hover {
-  color: rgba(255, 255, 255, 0.8);
+.hero-btn:active {
+  transform: translateY(1px);
+}
+
+.hero-btn:focus-visible {
+  outline: 2px solid var(--acid, #d8ff68);
+  outline-offset: 3px;
+}
+
+/* Primary: solid */
+.hero-btn--primary {
+  background: var(--acid, #d8ff68);
+  color: #0b0b0a;
+}
+
+.hero-btn--primary:hover {
+  background: #e8ff9c;
+}
+
+/* Secondary: outline */
+.hero-btn--ghost {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #f2f1ea;
+}
+
+.hero-btn--ghost:hover {
+  border-color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+@media (max-width: 480px) {
+  .hero-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-btn {
+    transition: none;
+  }
 }
 
 
-  /* RESPONSIVE PORTRAIT */
-
+/* =========================================
+   RESPONSIVE PORTRAIT
+========================================= */
 
 @media (max-width: 900px) {
   .hero-visual {
@@ -903,12 +837,6 @@ img {
   .hero-portrait-image,
   .hero-portrait img {
     object-position: center 25%;
-  }
-
-  .hero-orbit {
-    width: 190px;
-    right: 5%;
-    top: 2%;
   }
 
   .portrait-caption {
@@ -1004,7 +932,6 @@ img {
     --hero-title-size: clamp(40px, 16vw, 110px);
   }
 }
-
 
 
 /* =========================================

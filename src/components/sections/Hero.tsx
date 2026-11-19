@@ -2,9 +2,21 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
-import { NoiseBackground } from "@/components/ui/noise-background";
 import { gsap } from "@/lib/gsap";
+
+type HeroButtonProps = {
+  href: string;
+  label: string;
+  variant: "primary" | "ghost";
+};
+
+function HeroButton({ href, label, variant }: HeroButtonProps) {
+  return (
+    <a href={href} className={`hero-btn hero-btn--${variant}`}>
+      {label}
+    </a>
+  );
+}
 
 export default function Hero() {
   const heroRef = useRef<HTMLElement>(null);
@@ -26,7 +38,6 @@ export default function Hero() {
             ".hero-description",
             ".hero-actions",
             ".hero-portrait",
-            ".hero-orbit",
           ],
           {
             opacity: 1,
@@ -73,31 +84,7 @@ export default function Hero() {
             ease: "power3.out",
           },
           "-=1"
-        )
-        .from(
-          ".hero-orbit",
-          {
-            scale: 0.7,
-            opacity: 0,
-            duration: 1.2,
-            ease: "expo.out",
-          },
-          "-=1"
         );
-
-      gsap.to(".hero-orbit-core", {
-        rotate: 360,
-        duration: 28,
-        repeat: -1,
-        ease: "none",
-      });
-
-      gsap.to(".hero-orbit-ring", {
-        rotate: -360,
-        duration: 42,
-        repeat: -1,
-        ease: "none",
-      });
 
       gsap.to(".hero-portrait img", {
         y: -12,
@@ -112,11 +99,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section
-      className="hero dark-section"
-      id="top"
-      ref={heroRef}
-    >
+    <section className="hero dark-section" id="top" ref={heroRef}>
       <div className="hero-grain" />
 
       <div className="hero-content">
@@ -125,9 +108,7 @@ export default function Hero() {
             <div className="hero-title-wrap">
               <h1>
                 <span className="title-mask">
-                  <span className="hero-title-line">
-                    CODE WITH
-                  </span>
+                  <span className="hero-title-line">CODE WITH</span>
                 </span>
 
                 <span className="title-mask">
@@ -151,41 +132,20 @@ export default function Hero() {
             </p>
 
             <div className="hero-actions">
-              <a href="#work" className="hero-action-link">
-                <NoiseBackground
-                  containerClassName="w-fit rounded-full"
-                  gradientColors={[
-                    "rgba(255, 100, 150, 1)",
-                    "rgba(100, 150, 255, 1)",
-                    "rgba(255, 200, 100, 1)",
-                  ]}
-                >
-                  <button className="hero-action-button">
-                    <span>EXPLORE MY WORK</span>
-                    <ArrowUpRight size={14} />
-                  </button>
-                </NoiseBackground>
-              </a>
-
-              <a href="#about" className="hero-action-link">
-                <NoiseBackground
-                  containerClassName="w-fit rounded-full"
-                  gradientColors={[
-                    "rgba(100, 150, 255, 1)",
-                    "rgba(255, 100, 150, 1)",
-                    "rgba(255, 200, 100, 1)",
-                  ]}
-                >
-                  <button className="hero-action-button">
-                    <span>MORE ABOUT ME</span>
-                  </button>
-                </NoiseBackground>
-              </a>
+              <HeroButton
+                href="#work"
+                label="Explore my work"
+                variant="primary"
+              />
+              <HeroButton
+                href="#about"
+                label="More about me"
+                variant="ghost"
+              />
             </div>
           </div>
 
           <div className="hero-visual">
-            {/* Portrait with seamless background blending */}
             <div className="hero-portrait">
               <Image
                 src="/images/profile/ankit1.jpg"
@@ -198,26 +158,7 @@ export default function Hero() {
 
               <div className="hero-portrait-overlay" />
 
-              <span className="portrait-caption">
-                ANKIT SINGH
-              </span>
-            </div>
-
-            {/* Orbit animation */}
-            <div className="hero-orbit">
-              <div className="hero-orbit-ring">
-                <i />
-                <i />
-                <i />
-              </div>
-
-              <div className="hero-orbit-core">
-                <span>AS</span>
-              </div>
-
-              <span className="orbit-label">
-                IDEAS INTO IMPACT
-              </span>
+              <span className="portrait-caption">ANKIT SINGH</span>
             </div>
           </div>
         </div>
