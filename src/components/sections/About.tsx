@@ -177,7 +177,7 @@ export default function About() {
         </div>
 
         <div className="about-card-bottom">
-          <span>COMPUTER SCIENCE · AI &amp; MACHINE LEARNING</span>
+          
           <span>INDIA</span>
         </div>
       </div>
