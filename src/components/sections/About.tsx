@@ -150,8 +150,7 @@ export default function About() {
             </h3>
 
             <p className="about-description">
-              I&apos;m Ankit Singh, a Computer Science student at COER
-              University, Roorkee, specializing in Artificial
+              I&apos;m Ankit Singh, a Computer Science student & specializing in Artificial
               Intelligence and Machine Learning.
             </p>
 
